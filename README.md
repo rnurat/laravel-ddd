@@ -1,59 +1,79 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# LARAVEL—DDD
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+## О проекте
 
-## About Laravel
+**laravel-ddd** — демонстрационный проект, в котором я показываю свой опыт и подход к разработке backend-систем на PHP с использованием Laravel и принципов Domain-Driven Design.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+Это не коммерческий продукт и не полноценное приложение. Проект собран специально как пример — чтобы на практике показать, как я думаю об архитектуре, бизнес-логике и структуре кода при работе над сложными системами.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+---
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Цель проекта
 
-## Learning Laravel
+Этот репозиторий создан для того, чтобы:
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+-   показать мой уровень владения Laravel
+-   продемонстрировать применение DDD, Clean Architecture и SOLID
+-   отразить опыт работы с бизнес-логикой, а не только CRUD
+-   показать, как можно строить проект с расчётом на рост и поддержку
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+Проект основан на реальном опыте разработки и поддержки сложных систем, но намеренно упрощён там, где это не влияет на архитектурную идею.
 
-## Laravel Sponsors
+---
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+## Ключевые идеи и подходы
 
-### Premium Partners
+В проекте используются и демонстрируются следующие принципы:
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+### Domain-Driven Design
+-   разделение на слои: Domain / Application / Infrastructure
+-   явная и изолированная бизнес-логика
+-   сущности и value objects
 
-## Contributing
+### Clean Architecture
+-   слабая связанность между слоями
+-   зависимость от абстракций, а не от конкретных реализаций
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### Laravel используется как инструмент
+-   фреймворк не диктует архитектуру
+-   доменная логика не зависит от Laravel
 
-## Code of Conduct
+### Расширяемость и поддерживаемость
+-   структура проекта рассчитана на развитие
+-   легко добавлять новые use-cases и модули
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+---
 
-## Security Vulnerabilities
+## Структура проекта
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Структура репозитория отражает архитектурный подход и может отличаться от стандартного шаблона Laravel.
 
-## License
+Фокус сделан не на количестве реализованных фичей, а на качестве архитектурных решений и чистоте кода.
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+---
+
+## Для кого этот проект
+
+Проект будет полезен:
+
+-   рекрутерам и техническим специалистам
+-   тимлидам и архитекторам
+-   разработчикам, интересующимся архитектурой и DDD
+
+Он предназначен для просмотра, анализа и обсуждения архитектурных решений.
+
+---
+
+## Важно
+
+-   проект является демонстрационным
+-   часть решений может быть упрощена намеренно
+-   основной акцент сделан на архитектуру, а не на UI или полноту функционала
+
+---
+
+## Контакты
+
+Если у вас есть вопросы по проекту, архитектуре или подходам — буду рад обсудить.
+
+---

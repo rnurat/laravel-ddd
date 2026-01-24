@@ -31,7 +31,7 @@ class LaravelAuthenticator implements Authenticator
             new UUID($user->id),
             new StringVO($user->name),
             new EmailVO($user->email),
-            password: null
+            new PasswordVO(),
         );
     }
 }
