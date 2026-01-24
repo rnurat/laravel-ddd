@@ -12,7 +12,7 @@ class SignUpResponse extends JsonResource
     public function toArray(Request $request): array
     {
         return [
-            'token' => $this->token
+            'token' => $this->token,
         ];
     }
 }

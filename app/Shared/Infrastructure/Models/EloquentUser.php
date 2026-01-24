@@ -5,7 +5,6 @@ namespace App\Shared\Infrastructure\Models;
 use Illuminate\Foundation\Auth\User;
 use Laravel\Sanctum\HasApiTokens;
 
-
 /**
  * @property string $id
  * @property string $name
@@ -16,8 +15,9 @@ class EloquentUser extends User
 {
     use HasApiTokens;
 
-    protected $keyType = 'string';
     public $incrementing = false;
+
+    protected $keyType = 'string';
 
     protected $table = 'users';
 
@@ -25,9 +25,5 @@ class EloquentUser extends User
         'name',
         'email',
         'password',
-    ];
-
-    protected $casts = [
-        'password' => 'hashed',
     ];
 }

@@ -10,8 +10,8 @@ class SignUpRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'name' => ['required', 'string'],
-            'email' => ['required', 'email'],
+            'name'     => ['required', 'string'],
+            'email'    => ['required', 'email'],
             'password' => ['required', Password::default()],
         ];
     }

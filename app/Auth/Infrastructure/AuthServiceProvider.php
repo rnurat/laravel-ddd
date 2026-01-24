@@ -2,9 +2,8 @@
 
 namespace App\Auth\Infrastructure;
 
-use App\Auth\Domain\Authenticator;
-use App\Auth\Domain\TokenIssuer as TokenIssuerInterface;
-use App\Auth\Domain\UserRepository;
+use App\Auth\Domain\Contracts\TokenIssuer as TokenIssuerInterface;
+use App\Auth\Domain\Contracts\UserRepository;
 use Illuminate\Support\ServiceProvider;
 
 class AuthServiceProvider extends ServiceProvider
@@ -14,7 +13,5 @@ class AuthServiceProvider extends ServiceProvider
         $this->app->bind(UserRepository::class, EloquentUserRepository::class);
 
         $this->app->bind(TokenIssuerInterface::class, TokenIssuer::class);
-
-        $this->app->bind(Authenticator::class, LaravelAuthenticator::class);
     }
 }

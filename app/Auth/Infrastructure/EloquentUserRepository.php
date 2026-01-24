@@ -2,10 +2,11 @@
 
 namespace App\Auth\Infrastructure;
 
+use App\Auth\Domain\Contracts\UserRepository;
 use App\Auth\Domain\Entities\User;
-use App\Auth\Domain\UserRepository;
+use App\Auth\Domain\VO\NameVO;
 use App\Shared\Domain\VO\EmailVO;
-use App\Shared\Domain\VO\StringVO;
+use App\Shared\Domain\VO\PasswordVO;
 use App\Shared\Domain\VO\UUID;
 use App\Shared\Infrastructure\Models\EloquentUser;
 
@@ -28,10 +29,10 @@ class EloquentUserRepository implements UserRepository
     {
         $eloquent = new EloquentUser();
 
-        $eloquent->id = $user->id;
-        $eloquent->name = $user->name;
-        $eloquent->email = $user->email;
-        $eloquent->password = $user->password;
+        $eloquent->id       = $user->id->value();
+        $eloquent->name     = $user->name->value();
+        $eloquent->email    = $user->email->value();
+        $eloquent->password = $user->password->value();
 
         return $eloquent->save();
     }
@@ -40,9 +41,9 @@ class EloquentUserRepository implements UserRepository
     {
         return new User(
             new UUID($user->id),
-            new StringVO($user->name),
+            new NameVO($user->name),
             new EmailVO($user->email),
-            password: null
+            new PasswordVO($user->password),
         );
     }
 }

@@ -1,5 +1,9 @@
 <?php
 
+use App\Auth\Infrastructure\AuthServiceProvider;
+use App\Shared\Infrastructure\Providers\AppServiceProvider;
+
 return [
-    App\Auth\Infrastructure\AuthServiceProvider::class
+    AuthServiceProvider::class,
+    AppServiceProvider::class,
 ];

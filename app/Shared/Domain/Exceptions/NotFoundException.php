@@ -2,6 +2,4 @@
 
 namespace App\Shared\Domain\Exceptions;
 
-class NotFoundException extends DomainException
-{
-}
+class NotFoundException extends DomainException {}

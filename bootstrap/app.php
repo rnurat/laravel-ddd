@@ -1,7 +1,7 @@
 <?php
 
-use App\Shared\Domain\Exceptions\NotFoundException;
 use App\Shared\Domain\Exceptions\DomainException;
+use App\Shared\Domain\Exceptions\NotFoundException;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -9,17 +9,15 @@ use Illuminate\Http\JsonResponse;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
-        api: __DIR__.'/../routes/api.php',
+        api: __DIR__ . '/../routes/api.php',
         health: '/up',
     )
-    ->withMiddleware(function (Middleware $middleware): void {
-        //
-    })
+    ->withMiddleware(function (Middleware $middleware): void {})
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->render(function (Throwable $e, $request) {
             if ($request->is('api/*')) {
                 $body = [
-                    'message' => config('app.debug') ? $e->getMessage() : 'Internal Server Error'
+                    'message' => config('app.debug') ? $e->getMessage() : 'Internal Server Error',
                 ];
 
                 if (config('app.debug')) {
@@ -37,4 +35,5 @@ return Application::configure(basePath: dirname(__DIR__))
                 return new JsonResponse($body, 500);
             }
         });
-    })->create();
+    })->create()
+;

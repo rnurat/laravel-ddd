@@ -2,28 +2,30 @@
 
 namespace App\Shared\Domain\VO;
 
-class PasswordVO extends StringVO
+use App\Shared\Domain\Contracts\ValueObject;
+use InvalidArgumentException;
+
+class PasswordVO implements ValueObject
 {
-    protected static function validate(string $value): bool
+    private string $value;
+
+    public function __construct(string $value)
     {
-        $length = strlen($value);
-
-        if ($length < 8 || $length > 64) {
-            return false;
+        if ('' === $value) {
+            throw new InvalidArgumentException('Password hash cannot be empty');
         }
 
-        if (!preg_match('/[A-Za-z]/', $value)) {
-            return false;
+        $info = password_get_info($value);
+
+        if (0 === $info['algo']) {
+            throw new InvalidArgumentException('Invalid password hash format');
         }
 
-        if (!preg_match('/\d/', $value)) {
-            return false;
-        }
+        $this->value = $value;
+    }
 
-        if (!preg_match('/^[A-Za-z\d!@#$%^&*()_+\-=\[\]{};:\'",.<>\/?]+$/', $value)) {
-            return false;
-        }
-
-        return true;
+    public function value(): string
+    {
+        return $this->value;
     }
 }

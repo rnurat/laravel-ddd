@@ -2,8 +2,8 @@
 
 namespace App\Auth\Infrastructure;
 
+use App\Auth\Domain\Contracts\TokenIssuer as TokenGeneratorInterface;
 use App\Auth\Domain\Entities\User;
-use App\Auth\Domain\TokenIssuer as TokenGeneratorInterface;
 use App\Shared\Infrastructure\Models\EloquentUser;
 
 class TokenIssuer implements TokenGeneratorInterface

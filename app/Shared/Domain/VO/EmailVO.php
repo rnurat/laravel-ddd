@@ -2,10 +2,24 @@
 
 namespace App\Shared\Domain\VO;
 
-class EmailVO extends StringVO
+use App\Shared\Domain\Contracts\ValueObject;
+use InvalidArgumentException;
+
+class EmailVO implements ValueObject
 {
-    protected static function validate(string $value): bool
+    private string $value;
+
+    public function __construct(string $value)
     {
-        return filter_var($value, FILTER_VALIDATE_EMAIL) !== false;
+        if (false === filter_var($value, FILTER_VALIDATE_EMAIL)) {
+            throw new InvalidArgumentException('Invalid argument: value is not a valid email address');
+        }
+
+        $this->value = $value;
+    }
+
+    public function value(): string
+    {
+        return $this->value;
     }
 }

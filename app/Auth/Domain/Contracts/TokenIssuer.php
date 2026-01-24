@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Auth\Domain;
+namespace App\Auth\Domain\Contracts;
 
 use App\Auth\Domain\Entities\User;
 
