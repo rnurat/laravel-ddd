@@ -4,8 +4,9 @@ namespace App\Shared\Domain\VO;
 
 use App\Shared\Domain\Contracts\ValueObject;
 use InvalidArgumentException;
+use Stringable;
 
-class EmailVO implements ValueObject
+class EmailVO implements ValueObject, Stringable
 {
     private string $value;
 
@@ -16,6 +17,11 @@ class EmailVO implements ValueObject
         }
 
         $this->value = $value;
+    }
+
+    public function __toString(): string
+    {
+        return $this->value();
     }
 
     public function value(): string

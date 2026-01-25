@@ -2,10 +2,12 @@
 
 namespace App\Auth\Application\UseCases\SignUp;
 
+use App\Auth\Application\Events\UserSignedUp;
 use App\Auth\Domain\Contracts\TokenIssuer;
 use App\Auth\Domain\Contracts\UserRepository;
 use App\Auth\Domain\Entities\User;
 use App\Auth\Domain\VO\NameVO;
+use App\Shared\Domain\Contracts\EventBus;
 use App\Shared\Domain\Contracts\HasherInterface;
 use App\Shared\Domain\Exceptions\DomainException;
 use App\Shared\Domain\VO\EmailVO;
@@ -19,6 +21,7 @@ readonly class SignUpHandler
         private UserRepository $userRepository,
         private TokenIssuer $tokenGenerator,
         private HasherInterface $hasher,
+        private EventBus $eventBus,
     ) {}
 
     /**
@@ -45,6 +48,12 @@ readonly class SignUpHandler
         $this->userRepository->save($user);
 
         $token = $this->tokenGenerator->issue($user);
+
+        $this->eventBus->publish(
+            new UserSignedUp(
+                email: $user->email,
+            ),
+        );
 
         return new SignUpOutput(
             $token,
